@@ -1,0 +1,58 @@
+# Build artifacts
+target/
+build/
+dist/
+
+# Git metadata
+.git/
+.gitignore
+
+# IDE configuration
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Logs and temporary files
+**/logs/
+**/*.log
+**/*.tmp
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+**/secrets/
+**/.secrets/
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+**/application-secrets.properties
+**/application-secrets.yml
+**/application-secrets.yaml
+
+# Private keys and keystores
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.jks
+
+# Postman exports
+**/*.postman_environment.json
+
+# Documentation
+HELP.md
+README.md
+docs/
+
+# Operating system files
+**/.DS_Store
+**/Thumbs.db

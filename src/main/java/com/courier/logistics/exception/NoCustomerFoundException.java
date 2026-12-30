@@ -1,0 +1,9 @@
+package com.courier.logistics.exception;
+
+public class NoCustomerFoundException extends RuntimeException
+{
+	public NoCustomerFoundException(String message) {
+		super(message);
+	}
+
+}

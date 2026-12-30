@@ -1,0 +1,96 @@
+name: courier-logistics
+
+services:
+
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+
+    environment:
+      MYSQL_DATABASE: courier_logistics_docker_db
+      MYSQL_USER: ${DOCKER_COURIER_DB_USERNAME:?Database username required}
+      MYSQL_PASSWORD: ${DOCKER_COURIER_DB_PASSWORD:?Database password required}
+      MYSQL_ROOT_PASSWORD: ${DOCKER_MYSQL_ROOT_PASSWORD:?Root password required}
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    networks:
+      - courier-network
+
+    mem_limit: 768m
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  app:
+    image: courier-logistics:1.0.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    ports:
+      - "127.0.0.1:8081:8080"
+
+    environment:
+      COURIER_DB_URL: jdbc:mysql://mysql:3306/courier_logistics_docker_db
+      COURIER_DB_USERNAME: ${DOCKER_COURIER_DB_USERNAME:?Database username required}
+      COURIER_DB_PASSWORD: ${DOCKER_COURIER_DB_PASSWORD:?Database password required}
+
+      COURIER_JWT_SECRET: ${DOCKER_COURIER_JWT_SECRET:?JWT secret required}
+
+      COURIER_ADMIN_BOOTSTRAP_ENABLED: ${DOCKER_COURIER_ADMIN_BOOTSTRAP_ENABLED:-false}
+      COURIER_ADMIN_EMAIL: ${DOCKER_COURIER_ADMIN_EMAIL:-}
+      COURIER_ADMIN_PASSWORD: ${DOCKER_COURIER_ADMIN_PASSWORD:-}
+
+      COURIER_SHOW_SQL: "false"
+
+      COURIER_PAYMENT_SIMULATION_ENABLED: ${DOCKER_COURIER_PAYMENT_SIMULATION_ENABLED:-false}
+
+      COURIER_SWAGGER_ENABLED: ${DOCKER_COURIER_SWAGGER_ENABLED:-false}
+
+      COURIER_AI_ENABLED: ${DOCKER_COURIER_AI_ENABLED:-false}
+      COURIER_AI_BASE_URL: http://ollama:11434
+      COURIER_AI_MODEL: ${DOCKER_COURIER_AI_MODEL:-qwen3:1.7b}
+
+    networks:
+      - courier-network
+
+    mem_limit: 1024m
+
+  ollama:
+    image: ollama/ollama:latest
+
+    profiles:
+      - ai
+
+    restart: unless-stopped
+
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+
+    volumes:
+      - ollama-data:/root/.ollama
+
+    networks:
+      - courier-network
+
+networks:
+  courier-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  ollama-data:
+
