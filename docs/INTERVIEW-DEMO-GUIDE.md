@@ -619,20 +619,17 @@ Explain a typical request path: client → JWT/security filter → controller/DT
 
 For a deeper interview, use the architecture, API, security and testing guides rather than memorizing inaccurate claims.
 
-## 14. Screenshots and optional demo video
 
-Capture evidence only after the relevant check genuinely succeeds. Store private evidence in a controlled location; publish only reviewed, sanitized assets after owner approval. In Phase 9 prepare recruiter content and selected evidence; this document does not assert that new screenshots or video were produced.
+## 14. Project Screenshots and Demonstration Evidence
 
-Recommended minimal evidence:
+The project includes 12 screenshots showing its architecture, implementation, API functionality, automated testing, database structure, Docker images, local Spring AI integration and Railway deployment topology.
 
-1. Public Swagger module overview with no authorization token on screen.
-2. Known public synthetic tracking response (DELIVERED with milestones) showing URL and no sensitive information.
-3. Local protected staff shipment response or status change using synthetic data; mask token, login dialog and private fields.
-4. Safe MySQL columns (shipment status, payment status, inventory/agent availability), without customer contacts or credential/hash fields.
-5. Actual historical or newly run test summary with counts; keep exact commit/date.
-6. Optional AI response with a synthetic tracking number and no personal prompts.
+All approved screenshots are available in the [screenshots directory](screenshots/).
 
-A concise video can be 2–3 minutes: 20 seconds project summary, 30 seconds Swagger/public tracking, 55 seconds local lifecycle/verification, 25 seconds security/testing/deployment limitations, optional AI only if already ready. Do not show private environment variables or screen-record login input; prepare authorization before recording.
+Only genuine verification results and synthetic or privacy-redacted data should be shared publicly. Never expose JWT tokens, credentials, private configuration or customer information.
+
+The public GitHub repository, Swagger documentation and shipment tracking endpoint are the primary recruiter-facing resources. Additional functionality can be demonstrated locally during technical interviews.
+
 
 ## 15. Troubleshooting during interviews
 

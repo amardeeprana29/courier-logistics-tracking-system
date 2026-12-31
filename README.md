@@ -193,10 +193,12 @@ compose.yaml                            Local multi-service setup
 pom.xml                                 Maven dependencies and build
 ```
 
+
 ## Documentation
 
 | Guide | What it covers |
 | --- | --- |
+| [Complete Project Documentation (PDF)](docs/Courier-Logistics-Project-Documentation.pdf) | Comprehensive technical reference, setup, architecture, all 82 APIs, security, testing, deployment and disaster recovery |
 | [Security](SECURITY.md) | Authentication, authorization, configuration and deployment limitations |
 | [Administrator setup](docs/ADMIN_ACCOUNT_SETUP.md) | First-time bootstrap, login, password changes and account management |
 | [Setup and recovery](docs/SETUP-GUIDE.md) | Native Windows setup, isolated tests, Docker and optional local AI |
@@ -205,6 +207,28 @@ pom.xml                                 Maven dependencies and build
 | [Testing](docs/TESTING-GUIDE.md) | Regression tests, targeted verification and database integrity |
 | [Deployment](docs/DEPLOYMENT-GUIDE.md) | Docker, Railway, persistence, initialization and operational recovery |
 | [Interview demonstration](docs/INTERVIEW-DEMO-GUIDE.md) | Recruiter links, startup checklist and practical demo walkthrough |
+| [Future roadmap](docs/FUTURE-ROADMAP.md) | Planned enhancements, current limitations and future production improvements |
+
+## Project Screenshots
+
+The following screenshots provide evidence of the project's architecture, implementation, API functionality, testing and deployment.
+
+| Project Component | Screenshot |
+| --- | --- |
+| GitHub Repository | [View Screenshot](docs/screenshots/01-github-readme.png) |
+| System Architecture | [View Screenshot](docs/screenshots/02-system-architecture.png) |
+| Entity Relationship Diagram | [View Screenshot](docs/screenshots/03-er-diagram.png) |
+| Swagger API Documentation | [View Screenshot](docs/screenshots/04-swagger-api-modules.png) |
+| Live Application Health | [View Screenshot](docs/screenshots/05-live-health.png) |
+| Public Shipment Tracking | [View Screenshot](docs/screenshots/06-public-tracking.png) |
+| Postman API Demonstration | [View Screenshot](docs/screenshots/07-postman-api-demo.png) |
+| MySQL Database | [View Screenshot](docs/screenshots/08-mysql-database.png) |
+| Automated Test Results | [View Screenshot](docs/screenshots/09-test-results.png) |
+| Docker Images | [View Screenshot](docs/screenshots/10-docker-images.png) |
+| Local Spring AI Demonstration | [View Screenshot](docs/screenshots/11-spring-ai-demo.png) |
+| Railway Deployment Topology | [View Screenshot](docs/screenshots/12-railway-deployment.png) |
+
+All demonstration assets use synthetic or privacy-redacted data. The hosted application may experience cold-start delays, and the Spring AI assistant is demonstrated locally.
 
 
 ## Postman Collection
